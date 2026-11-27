@@ -34,8 +34,9 @@ class JwtServiceTest {
 
     @Test
     void refreshTokenIsDistinguishableFromAccessToken() {
-        String refresh = jwtService.generateRefreshToken(user());
+        User user = user();
+        String refresh = jwtService.generateRefreshToken(user);
         assertTrue(jwtService.isRefreshToken(refresh));
-        assertEquals(user().getId(), jwtService.userId(refresh));
+        assertEquals(user.getId(), jwtService.userId(refresh));
     }
 }
